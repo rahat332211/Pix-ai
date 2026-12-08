@@ -1,3 +1,3 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pix AI</title></head><body><p style="font-family:sans-serif;text-align:center;margin-top:40vh">Pix AI loading...</p><script>
-(async()=>{let s="";for(let i=0;i<7;i++){s+=await (await fetch("part"+i+".txt")).text();}document.open();document.write(s);document.close();})();
+(async()=>{const ps=await Promise.all(Array.from({length:5},(_,i)=>fetch("part"+i+".txt").then(r=>r.text())));document.open();document.write(ps.join(""));document.close();})();
 </script></body></html>
